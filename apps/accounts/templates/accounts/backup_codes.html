@@ -1,0 +1,10 @@
+<h1>Резервные коды</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сгенерировать новый набор</button>
+</form>
+<ul>
+  {% for bc in existing %}
+    <li>Код #{{ forloop.counter }} — {% if bc.used_at %}ИСПОЛЬЗОВАН{% else %}активен{% endif %}</li>
+  {% endfor %}
+</ul>

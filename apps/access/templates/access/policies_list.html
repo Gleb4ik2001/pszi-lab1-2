@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center justify-between mb-3">
+  <h1 class="text-xl font-semibold">Политики предоставления доступа</h1>
+  <a href="{% url 'policy-create' %}" class="px-3 py-2 rounded bg-primary text-white text-sm">+ Новая политика</a>
+</div>
+<table class="w-full bg-white rounded shadow overflow-hidden text-sm">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="p-3">ID</th><th>Ресурс</th><th>Действие</th><th>Группа</th>
+      <th>Эффект</th><th>Приоритет</th><th>Вкл</th><th class="p-3 w-28"></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for p in items %}
+    <tr class="border-t">
+      <td class="p-3">{{ p.id }}</td>
+      <td class="p-3">{{ p.resource.name }}</td>
+      <td class="p-3">{{ p.get_action_display }}</td>
+      <td class="p-3">{{ p.group.name|default:"—" }}</td>
+      <td class="p-3">{{ p.get_effect_display }}</td>
+      <td class="p-3">{{ p.priority }}</td>
+      <td class="p-3">{{ p.enabled|yesno:"✓,–" }}</td>
+      <td class="p-3"><a class="text-primary underline" href="{% url 'policy-edit' p.id %}">Править</a></td>
+    </tr>
+  {% empty %}
+    <tr><td class="p-3" colspan="8">Пусто</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

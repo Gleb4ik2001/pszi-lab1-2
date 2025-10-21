@@ -1,0 +1,8 @@
+<h1>Вход</h1>
+<p><a href="{% url 'login' %}">Войти по паролю (локально)</a></p>
+
+<p><a href="{% provider_login_url 'openid_connect' process='login' provider_id='keycloak-seclab' %}">
+  Войти через Keycloak (SSO)
+</a></p>
+
+<a href="{% provider_login_url 'openid_connect' process='login' provider_id='google-oidc' %}">Google</a>

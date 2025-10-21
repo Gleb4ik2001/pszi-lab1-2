@@ -1,0 +1,8 @@
+<h1>Настройка TOTP</h1>
+<p>Отсканируйте QR в приложении (Google Authenticator/FreeOTP):</p>
+<img src="data:image/png;base64,{{ qr_b64 }}" alt="QR">
+<p>Или секрет вручную: <code>{{ secret }}</code></p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Включить TOTP</button>
+</form>

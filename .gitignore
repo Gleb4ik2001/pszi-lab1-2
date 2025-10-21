@@ -1,0 +1,72 @@
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtualenv
+venv/
+.env/
+
+# Django stuff:
+db.sqlite3
+db.sqlite3-journal
+/media/
+# Коллект статики (STATIC_ROOT), если используешь, например staticfiles/
+staticfiles/
+
+# Логи / кэш / отчёты
+*.log
+logs/
+*.pid
+*.seed
+*.out
+*.tmp
+tmp/
+.DS_Store
+Thumbs.db
+
+# Test / coverage / mypy
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.mypy_cache/
+.dmypy.json
+.pyre/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# --- Node / Tailwind ---
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+.yarn-cache/
+package-lock.json# keep this! (удали строку, если НЕ хочешь коммитить lockfile)
+
+# Tailwind build cache
+.tailwindcss/
+.postcss-cache/
+
+# Скомпилированные фронтовые артефакты (по желанию)
+# Если собираешь CSS на сервере — раскомментируй следующую строку:
+# /static/css/main.css
+
+# --- Docker (если появится) ---
+docker-data/
+*.orig
+
+# --- OS/Tooling misc ---
+*.swp
+*.swo
+*.orig

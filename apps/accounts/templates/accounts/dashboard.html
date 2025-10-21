@@ -1,0 +1,8 @@
+<h1>Личный кабинет</h1>
+<p>Вы прошли 2FA ✅</p>
+<ul>
+  <li><a href="{% url 'totp-setup' %}">Настроить/проверить TOTP</a></li>
+  <li><a href="{% url 'backup-codes' %}">Резервные коды</a></li>
+  <li><a href="{% url 'choose-factor' %}">Выбрать второй фактор</a></li>
+  <li><a href="{% url 'logout' %}">Выход</a></li>
+</ul>

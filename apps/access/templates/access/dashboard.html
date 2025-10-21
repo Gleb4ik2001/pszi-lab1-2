@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Дашборд — СЗИ Аптеки{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Доступные операции</h1>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <a href="{% url 'patients-view' %}" class="p-4 bg-white rounded-xl shadow hover:shadow-md">
+    <div class="text-sm text-gray-500">Ресурс</div>
+    <div class="font-semibold">Пациентские данные</div>
+    <div class="mt-1 text-sm">Действие: просмотр</div>
+  </a>
+  <a href="{% url 'inventory-edit' %}" class="p-4 bg-white rounded-xl shadow hover:shadow-md">
+    <div class="text-sm text-gray-500">Ресурс</div>
+    <div class="font-semibold">Склад лекарств</div>
+    <div class="mt-1 text-sm">Действие: изменение/приход-расход</div>
+  </a>
+  <a href="{% url 'dispense-drugs' %}" class="p-4 bg-white rounded-xl shadow hover:shadow-md">
+    <div class="text-sm text-gray-500">Ресурс</div>
+    <div class="font-semibold">Отпуск препаратов</div>
+    <div class="mt-1 text-sm">Действие: отпуск</div>
+  </a>
+</div>
+{% endblock %}

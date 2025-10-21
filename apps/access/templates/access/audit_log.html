@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-3">Журнал обращений</h1>
+<table class="w-full bg-white rounded shadow overflow-hidden text-sm">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="p-3">Время</th><th>Пользователь</th><th>Ресурс</th>
+      <th>Действие</th><th>Решение</th><th>Причина</th><th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for e in items %}
+    <tr class="border-t">
+      <td class="p-3 whitespace-nowrap">{{ e.created_at|date:"d.m H:i:s" }}</td>
+      <td class="p-3">{{ e.user|default:"—" }}</td>
+      <td class="p-3">{{ e.resource|default:"—" }}</td>
+      <td class="p-3">{{ e.get_action_display }}</td>
+      <td class="p-3">
+        <span class="px-2 py-1 rounded {{ e.decision == 'ALLOW'|yesno:'bg-green-100,bg-red-100' }}">
+          {{ e.decision }}
+        </span>
+      </td>
+      <td class="p-3">{{ e.reason }}</td>
+      <td class="p-3">{{ e.ip|default:"" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td class="p-3" colspan="7">Записей нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
