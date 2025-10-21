@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Подтвердите вход — TOTP{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md">
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h1 class="text-xl font-semibold">Двухфакторная аутентификация</h1>
+    <p class="text-sm text-gray-500 mb-4">Введите 6-значный код из приложения (или резервный код).</p>
+
+    <form method="post" class="space-y-4">{% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium mb-1">Код</label>
+        <input name="code" inputmode="numeric" pattern="[0-9]*" maxlength="10" autofocus required
+               class="w-full rounded-xl border px-3 py-2 tracking-widest text-center text-lg
+                      focus:outline-none focus:ring-2 focus:ring-primary/30">
+      </div>
+      <button class="w-full rounded-xl bg-primary text-white py-2.5 font-medium">Подтвердить</button>
+    </form>
+
+    <div class="mt-4 flex items-center justify-between text-sm">
+      <a class="text-primary underline" href="{% url 'twofa-send-email' %}">Нет приложения? Получить код на e-mail</a>
+      <a class="text-gray-500 underline" href="{% url 'backup-codes' %}">Резервные коды</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

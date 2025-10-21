@@ -1,7 +1,19 @@
-<h1>Сохраните резервные коды</h1>
-<p>Показываются один раз — скачайте/распечатайте.</p>
-<pre>
-{% for c in codes %}{{ c }}
-{% endfor %}
-</pre>
-<a href="{% url 'dashboard' %}">Готово</a>
+{% extends "base.html" %}
+{% block title %}Сохраните резервные коды{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h1 class="text-xl font-semibold mb-2">Сохраните эти коды</h1>
+    <p class="text-sm text-gray-600 mb-4">Мы показываем их <b>только один раз</b>. Скачайте/распечатайте и храните в безопасном месте.</p>
+
+    <div class="bg-gray-50 rounded-xl p-4 font-mono grid grid-cols-2 gap-2">
+      {% for c in codes %}
+        <div class="px-3 py-2 bg-white rounded-lg border text-center tracking-widest text-lg">{{ c }}</div>
+      {% endfor %}
+    </div>
+
+    <a href="{% url 'dashboard' %}"
+       class="mt-6 inline-block rounded-xl bg-primary text-white px-5 py-2">Готово</a>
+  </div>
+</div>
+{% endblock %}

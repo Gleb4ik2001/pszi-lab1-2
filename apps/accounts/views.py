@@ -46,11 +46,11 @@ def _second_factor_required(user: User) -> bool:
 
 @login_required
 def twofa_select(request):
-    # если пароль ещё не пройден — запрещаем
-    if not request.session.get('passed_password'):
-        return HttpResponseForbidden("Сначала пройдите вход по паролю")
+    # пропускаем проверку passed_password, если вход был через OIDC
+    if not request.session.get('passed_password') and not request.session.get('auth_via_oidc'):
+        return HttpResponseForbidden("Сначала пройдите вход по паролю или через SSO")
+
     sec = request.user.security
-    # если TOTP включён — используем TOTP, иначе e-mail
     if sec.is_totp_enabled:
         return redirect('twofa-verify-totp')
     else:
@@ -109,7 +109,7 @@ def twofa_send_email(request):
         subject="Ваш одноразовый код",
         message=f"Ваш код: {code} (действителен 5 минут)",
         from_email=None,
-        recipient_list=[request.user.email or "test@example.com"],
+        recipient_list=[request.user.email],
         fail_silently=True
     )
     messages.info(request, "Код отправлен на e-mail")

@@ -37,7 +37,7 @@ DJANGO_APPS = [
 
 PROJECT_APPS = [
     'accounts.apps.AccountsConfig',
-    'access.apps.AccessConfig'
+    'access.apps.AccessConfig',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + PROJECT_APPS
@@ -57,7 +57,7 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'accounts.middleware.TwoFAMiddleware',
+    'apps.accounts.middleware.TwoFAMiddleware',
 ]
 
 ROOT_URLCONF = 'settings.urls'
@@ -65,7 +65,7 @@ ROOT_URLCONF = 'settings.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [ BASE_DIR / 'templates' ],  # ← добавили
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -111,6 +111,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [ BASE_DIR / "static" ]
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -120,7 +121,14 @@ LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'account_login'
 
 # email settings
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'g.kalashnikovvv@gmail.com'
+EMAIL_HOST_PASSWORD = 'skxb xtma prfo lfvy'
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL='g.kalashnikovvv@gmail.com'
+
 
 
 SESSION_COOKIE_SECURE = False      # True в проде c HTTPS
@@ -134,37 +142,17 @@ ACCOUNT_USERNAME_REQUIRED = True
 SOCIALACCOUNT_ADAPTER = 'accounts.adapters.OIDCAdapter'
 
 SOCIALACCOUNT_PROVIDERS = {
-    "openid_connect": {
-        "APPS": [
-            {
-                # читаем discovery документацию провайдера
-                "provider_id": "keycloak-seclab",  # произвольно
-                "name": "Keycloak (SecLab)",
-                "client_id": "seclab-client",
-                "secret": "CHANGE_ME",
-                "settings": {
-                    "server_url": "http://localhost:8080/realms/seclab/.well-known/openid-configuration",
-                    "issuer":     "http://localhost:8080/realms/seclab",
-                    "claims_options": {
-                        "userinfo": {"email": {"essential": False}},
-                        "id_token": {"email": {"essential": False}}
-                    },
-                    "prompt": "login",     # можно убрать
-                    "use_pkce": True
-                },
-            },
-            # пример Google (второй провайдер)
-            # {
-            #   "provider_id": "google-oidc",
-            #   "name": "Google",
-            #   "client_id": "...apps.googleusercontent.com",
-            #   "secret": "....",
-            #   "settings": {
-            #       "server_url": "https://accounts.google.com/.well-known/openid-configuration",
-            #       "issuer": "https://accounts.google.com",
-            #       "use_pkce": True
-            #   }
-            # }
-        ]
-    }
+  "openid_connect": {
+    "APPS": [{
+      "provider_id": "keycloak-seclab",
+      "name": "Keycloak (SecLab)",
+      "client_id": "seclab-client",
+      "secret": "<SECRET_ИЗ_KEYCLOAK>",
+      "settings": {
+        "server_url": "http://localhost:8080/realms/seclab/.well-known/openid-configuration",
+        "issuer":     "http://localhost:8080/realms/seclab",
+        "use_pkce": True
+      }
+    }]
+  }
 }

@@ -1,10 +1,43 @@
-<h1>Резервные коды</h1>
-<form method="post">{% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Сгенерировать новый набор</button>
-</form>
-<ul>
-  {% for bc in existing %}
-    <li>Код #{{ forloop.counter }} — {% if bc.used_at %}ИСПОЛЬЗОВАН{% else %}активен{% endif %}</li>
-  {% endfor %}
-</ul>
+{% extends "base.html" %}
+{% block title %}Резервные коды{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h1 class="text-2xl font-semibold mb-2">Резервные коды</h1>
+    <p class="text-sm text-gray-600 mb-4">
+      Одноразовые коды, которые можно использовать вместо TOTP/e-mail, если доступ к ним потерян.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="font-medium mb-2">Текущие коды</h2>
+        <ul class="space-y-1 text-sm">
+          {% for bc in existing %}
+            <li class="flex items-center justify-between border rounded-lg px-3 py-2">
+              <span>Код #{{ forloop.counter }}</span>
+              {% if bc.used_at %}
+                <span class="text-red-600">использован</span>
+              {% else %}
+                <span class="text-green-600">активен</span>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li class="text-gray-500">Пока нет сгенерированных кодов.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-medium mb-2">Сгенерировать новый набор</h2>
+        <form method="post" class="space-y-3">{% csrf_token %}
+          <label class="block text-sm">Сколько кодов создать (5–20)</label>
+          <input type="number" name="count" min="5" max="20" value="10"
+                 class="w-40 rounded-xl border px-3 py-2">
+          <button class="block mt-2 rounded-xl bg-primary text-white px-4 py-2">Сгенерировать</button>
+        </form>
+        <p class="text-xs text-gray-500 mt-2">Старые коды будут удалены.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,8 +1,34 @@
-<h1>Настройка TOTP</h1>
-<p>Отсканируйте QR в приложении (Google Authenticator/FreeOTP):</p>
-<img src="data:image/png;base64,{{ qr_b64 }}" alt="QR">
-<p>Или секрет вручную: <code>{{ secret }}</code></p>
-<form method="post">{% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Включить TOTP</button>
-</form>
+{% extends "base.html" %}
+{% block title %}Настройка TOTP{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <div class="bg-white rounded-2xl shadow p-6 md:p-8">
+    <h1 class="text-2xl font-semibold mb-2">Настройка приложения-аутентификатора</h1>
+    <ol class="list-decimal list-inside text-sm text-gray-600 space-y-1 mb-6">
+      <li>Откройте Google Authenticator / FreeOTP / 1Password.</li>
+      <li>Сканируйте QR-код ниже или введите секрет вручную.</li>
+      <li>Введите одноразовый код для подтверждения.</li>
+    </ol>
+
+    <div class="flex flex-col md:flex-row gap-6 items-center">
+      <img class="w-56 h-56 border rounded-xl p-2 bg-white" src="data:image/png;base64,{{ qr_b64 }}" alt="QR">
+      <div class="w-full">
+        <div class="text-sm text-gray-500">Секрет (если нужно ввести вручную):</div>
+        <div class="mt-1 font-mono text-lg select-all">{{ secret }}</div>
+
+        <form method="post" class="mt-6 space-y-3">{% csrf_token %}
+          <label class="block text-sm font-medium">Код подтверждения</label>
+          <input name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required
+                 class="w-full rounded-xl border px-3 py-2 tracking-widest text-center text-lg
+                        focus:outline-none focus:ring-2 focus:ring-primary/30">
+          <button class="w-full rounded-xl bg-primary text-white py-2.5 font-medium">
+            Включить TOTP
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm text-gray-500">После включения TOTP сгенерируйте <a class="underline text-primary" href="{% url 'backup-codes' %}">резервные коды</a>.</p>
+  </div>
+</div>
+{% endblock %}

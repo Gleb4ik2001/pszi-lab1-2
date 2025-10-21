@@ -1,5 +1,25 @@
-<h1>Код из e-mail</h1>
-<form method="post">{% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Подтвердить</button>
-</form>
+{% extends "base.html" %}
+{% block title %}Подтвердите вход — Код на e-mail{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md">
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h1 class="text-xl font-semibold">Проверка e-mail кода</h1>
+    <p class="text-sm text-gray-500 mb-4">Мы отправили 6-значный код на вашу почту. Срок действия — 5 минут.</p>
+
+    <form method="post" class="space-y-4">{% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium mb-1">Код</label>
+        <input name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autofocus required
+               class="w-full rounded-xl border px-3 py-2 tracking-widest text-center text-lg
+                      focus:outline-none focus:ring-2 focus:ring-primary/30">
+      </div>
+      <button class="w-full rounded-xl bg-primary text-white py-2.5 font-medium">Подтвердить</button>
+    </form>
+
+    <div class="mt-4 flex items-center justify-between text-sm">
+      <a class="text-primary underline" href="{% url 'twofa-send-email' %}">Отправить код повторно</a>
+      <a class="text-gray-500 underline" href="{% url 'twofa-verify-totp' %}">Ввести TOTP</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
